@@ -11,7 +11,7 @@ const Login = () => {
     password: "",
     role: "",
   });
-  const navigate=useNavigate()
+  const navigate = useNavigate()
   const { isAuth, setIsAuth } = useContext(Appcontext);
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -29,30 +29,30 @@ const Login = () => {
           password: "",
           role: "",
         });
-       sessionStorage.setItem('token',res.data.jwt_token);
-       sessionStorage.setItem('user',JSON.stringify(res.data.user_data));
-       if(res.data.user_data.role==='super admin'){
-        return navigate('/admin')
-       }
-       navigate('/');
-       setIsAuth(true);
+        localStorage.setItem('token', res.data.jwt_token);
+        localStorage.setItem('user', JSON.stringify(res.data.user_data));
+        if (res.data.user_data.role === 'super admin') {
+          return navigate('/admin')
+        }
+        navigate('/');
+        setIsAuth(true);
 
       }
     } catch (err) {
-      if(err.response){
-        if(err.response.status===400){
+      if (err.response) {
+        if (err.response.status === 400) {
           toast.error(err.response.data)
-        }else if(err.response.status===404){
+        } else if (err.response.status === 404) {
           toast.error(err.response.data);
-        }else if(err.response.status===500){
+        } else if (err.response.status === 500) {
           toast.error(err.response.data)
         }
-        else{
+        else {
           toast.error("something went wrong")
         }
       }
       console.log(err);
-      
+
     }
   };
 
@@ -79,7 +79,7 @@ const Login = () => {
                         className="form-select"
                         onChange={(e) =>
                           setLog({ ...log, role: e.target.value })
-                        }  value={log.role}
+                        } value={log.role}
                         required
                       >
                         <option value="">Select Role</option>
@@ -141,7 +141,7 @@ const Login = () => {
                   </button>
                   <div className="text-center">
                     <span>Don't have account </span>
-                    <Link to="/register" style={{textDecoration:'none'}} className="text-primary fw-semibold">
+                    <Link to="/register" style={{ textDecoration: 'none' }} className="text-primary fw-semibold">
                       Sign Up
                     </Link>
                   </div>

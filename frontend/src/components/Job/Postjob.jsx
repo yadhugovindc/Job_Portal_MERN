@@ -8,61 +8,61 @@ import { Appcontext } from "../../contextApi/AppContext";
 import { toast } from "react-toastify";
 
 const PostJob = () => {
-const [jobForm,setJobForm]=useState({
-   title:"", 
-   description:"", 
-   category:"", 
-   country:"", 
-   city:"", 
-   location:"", 
-   salary:""
-})
-  const {isAuth,setIsAuth,user}=useContext(Appcontext);
+  const [jobForm, setJobForm] = useState({
+    title: "",
+    description: "",
+    category: "",
+    country: "",
+    city: "",
+    location: "",
+    salary: ""
+  })
+  const { isAuth, setIsAuth, user } = useContext(Appcontext);
 
   const handleJobPost = async (e) => {
     e.preventDefault();
-    const token=sessionStorage.getItem("token");
-    const reqheader={
-      "Content-Type":'application/json',
-      "Authorization":`Bearer ${token}`
-     }
-     try {
-        const res= await axios.post("http://localhost:3000/api/postjobs",jobForm,{
-      headers:reqheader
-     });
-     console.log(res);
-     if(res.status===200){
-       toast.success(res.data);
-       setJobForm({
-        title:"", 
-        description:"", 
-        category:"", 
-        country:"", 
-        city:"", 
-        location:"", 
-        salary:""
-       })
-     }
-     } catch (err) {
-        if(err.response){
-            if(err.response.status===403){
-              toast.error(err.response.data)
-            }else if(err.response.status===400){
-              toast.error(err.response.data)
-            }else if(err.response.status===500){
-               toast.error(err.response.data)
-            }else{
-              toast.error("something went wrong")
-            }
-            }
-            console.log(err);
-     }
-     
+    const token = localStorage.getItem("token");
+    const reqheader = {
+      "Content-Type": 'application/json',
+      "Authorization": `Bearer ${token}`
+    }
+    try {
+      const res = await axios.post("http://localhost:3000/api/postjobs", jobForm, {
+        headers: reqheader
+      });
+      console.log(res);
+      if (res.status === 200) {
+        toast.success(res.data);
+        setJobForm({
+          title: "",
+          description: "",
+          category: "",
+          country: "",
+          city: "",
+          location: "",
+          salary: ""
+        })
+      }
+    } catch (err) {
+      if (err.response) {
+        if (err.response.status === 403) {
+          toast.error(err.response.data)
+        } else if (err.response.status === 400) {
+          toast.error(err.response.data)
+        } else if (err.response.status === 500) {
+          toast.error(err.response.data)
+        } else {
+          toast.error("something went wrong")
+        }
+      }
+      console.log(err);
+    }
+
   };
 
-  if(!isAuth){
-      return <Navigate to={'/login'}/>
-    }
+  if (!isAuth) {
+    return <Navigate to={'/login'} />
+  }
 
   return (
     <section className="job_post page py-5">
@@ -78,8 +78,8 @@ const [jobForm,setJobForm]=useState({
                       type="text"
                       id="title"
                       className="form-control form-control-lg"
-                     value={jobForm.title}
-                     onChange={(e)=>setJobForm({...jobForm,title:e.target.value})}
+                      value={jobForm.title}
+                      onChange={(e) => setJobForm({ ...jobForm, title: e.target.value })}
                       placeholder=""
                       required
                     />
@@ -93,8 +93,8 @@ const [jobForm,setJobForm]=useState({
                     <select
                       id="category"
                       className="form-select form-select-lg"
-                         value={jobForm.category}
-                     onChange={(e)=>setJobForm({...jobForm,category:e.target.value})}
+                      value={jobForm.category}
+                      onChange={(e) => setJobForm({ ...jobForm, category: e.target.value })}
                       required
                     >
                       <option value="">Select Category</option>
@@ -122,8 +122,8 @@ const [jobForm,setJobForm]=useState({
                       type="text"
                       id="country"
                       className="form-control form-control-lg"
-                         value={jobForm.country}
-                     onChange={(e)=>setJobForm({...jobForm,country:e.target.value})}
+                      value={jobForm.country}
+                      onChange={(e) => setJobForm({ ...jobForm, country: e.target.value })}
                       placeholder=""
                       required
                     />
@@ -138,8 +138,8 @@ const [jobForm,setJobForm]=useState({
                       type="text"
                       id="city"
                       className="form-control form-control-lg"
-                         value={jobForm.city}
-                     onChange={(e)=>setJobForm({...jobForm,city:e.target.value})}
+                      value={jobForm.city}
+                      onChange={(e) => setJobForm({ ...jobForm, city: e.target.value })}
                       placeholder=""
                       required
                     />
@@ -154,8 +154,8 @@ const [jobForm,setJobForm]=useState({
                   type="text"
                   id="location"
                   className="form-control form-control-lg"
-                      value={jobForm.location}
-                     onChange={(e)=>setJobForm({...jobForm,location:e.target.value})}
+                  value={jobForm.location}
+                  onChange={(e) => setJobForm({ ...jobForm, location: e.target.value })}
                   placeholder=""
                   required
                 />
@@ -163,14 +163,14 @@ const [jobForm,setJobForm]=useState({
                   Location
                 </label>
               </div>
-                 <div className="form-outline mb-4">
+              <div className="form-outline mb-4">
                 <input
                   type="text"
                   id="salary"
                   className="form-control form-control-lg"
-                      value={jobForm.salary}
-                     onChange={(e)=>setJobForm({...jobForm,salary:e.target.value})}
-                  
+                  value={jobForm.salary}
+                  onChange={(e) => setJobForm({ ...jobForm, salary: e.target.value })}
+
                   placeholder=""
                   required
                 />
@@ -178,14 +178,14 @@ const [jobForm,setJobForm]=useState({
                   Salary
                 </label>
               </div>
-           
+
               <div className="form-outline mb-4">
                 <textarea
                   id="description"
                   className="form-control form-control-lg"
                   rows="6"
-                     value={jobForm.description}
-                     onChange={(e)=>setJobForm({...jobForm,description:e.target.value})}
+                  value={jobForm.description}
+                  onChange={(e) => setJobForm({ ...jobForm, description: e.target.value })}
                   placeholder=""
                   required
                 />
