@@ -46,7 +46,7 @@ exports.loginUser = async (req, res) => {
       return res.status(400).json("password incorrect");
     }
 
-    if (user.role!="super admin" && user.role !== role) {
+    if (user.role != "super admin" && user.role !== role) {
       return res
         .status(404)
         .json(`User with provided email and ${role} is not found`);
@@ -89,5 +89,37 @@ exports.getUserProfile = async (req, res) => {
   } catch (err) {
     console.log(err);
     return res.status(500).json("internal server error");
+  }
+};
+
+exports.updateUserProfile = async (req, res) => {
+  const { id } = req.user;
+  try {
+    const updateData = {
+      name: req.body.name,
+      phone: req.body.phone,
+    };
+
+    if (req.file) {
+      updateData.profileImage = req.file.filename;
+    }
+
+    // Filter out undefined properties safely
+    Object.keys(updateData).forEach(key => updateData[key] === undefined && delete updateData[key]);
+
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json("No data provided to update.");
+    }
+
+    const updatedProfile = await users.findByIdAndUpdate(id, updateData, { new: true });
+
+    if (!updatedProfile) {
+      return res.status(404).json("Profile not found.");
+    }
+
+    return res.status(200).json({ message: "Profile updated successfully.", profile: updatedProfile });
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({ error: "Internal server error", details: err.message });
   }
 };

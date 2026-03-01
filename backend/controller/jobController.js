@@ -2,13 +2,31 @@ const Job = require("../models/jobSchema");
 
 exports.getAlljobs = async (req, res) => {
   try {
-    const jobs = await Job.find({ expired: false });
+    const { search, category, page = 1, limit = 6 } = req.query;
+    
+    // Build query
+    let query = { expired: false };
+    if (search) {
+      query.title = { $regex: search, $options: "i" };
+    }
+    if (category) {
+      query.category = category;
+    }
+
+    const skip = (page - 1) * limit;
+
+    const totalJobs = await Job.countDocuments(query);
+    const jobs = await Job.find(query).skip(skip).limit(parseInt(limit));
+
     if (!jobs) {
       return res.status(404).json("No active jobs found");
     }
     res.status(200).json({
       success: true,
       jobs,
+      totalJobs,
+      totalPages: Math.ceil(totalJobs / limit),
+      currentPage: parseInt(page),
     });
   } catch (error) {
     res.status(500).json({ error: "Internal server error", details: error.message });
